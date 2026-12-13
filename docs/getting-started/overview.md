@@ -6,8 +6,8 @@ status: stable
 tags: [overview, roles, multi-harness, gof, eip, rulebook]
 generated:
   by: crew/0.2.0
-  at: "2026-12-12T21:02:24Z"
-stale_after: "2027-06-12T21:02:24Z"
+  at: "2026-12-13T21:15:05Z"
+stale_after: "2027-06-13T21:15:05Z"
 ---
 
 # Crew Overview
@@ -48,6 +48,12 @@ Dependabot checks the root package on npmjs.org and uses GitHub Packages for `/s
 The `sync-ryanhelms-deps` workflow checks `site/` on package notifications, daily at 07:00 UTC and on manual runs. Regenerating the workflow preserves `orgDeps.dirs` and `orgDeps.commitMode` from `site/deploy.config.json`.
 
 With `orgDeps.commitMode` set to `direct`, the workflow pushes updates to `main` only if installation, type checking, tests and the build all pass and GitHub issues an App token. If verification fails or the token is unavailable, the workflow opens or updates a pull request for review.
+
+## Repository checks
+
+With Crew’s Git hooks installed, the pre-commit hook runs `scripts/check-lifecycle.mts` before the existing documentation checks. It checks staged version changes for consistency and validates the four Plugin Forge metadata files in `.forge/` when they change.
+
+The read-only Plugin Forge workflow checks pull requests, runs every Monday and supports manual runs. Review any reported drift against the recorded baseline before updating it. Crew’s existing workflows still handle deployment and marketplace publishing.
 
 ## Related Documentation
 
