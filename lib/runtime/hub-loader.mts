@@ -250,10 +250,12 @@ function loadRulesFromDir(
   return docs;
 }
 
-// Rulebook status may identify a subscription by remote URL while summaries use a hub name.
+// Identify a known hub before deduplicating SPI rules by source and relative path.
 export function knownHubSource(source: string): RuleSourceKind | undefined {
-  const name = source.trim().toLowerCase().replace(/\/$/, '').replace(/\.git$/, '')
-    .replace(/^(?:https:\/\/github\.com\/|git@github\.com:)?ryanhelms\//, '');
+  const normalized = source.trim().toLowerCase().replace(/\/$/, '');
+  const materialized = /^(?:\.rules\/)?hub\/([\w-]+)(?:\/[\w-][\w.-]*)*$/.exec(normalized);
+  const name = materialized?.[1] ?? normalized.replace(/\.git$/, '')
+    .replace(/^(?:github:|https:\/\/github\.com\/|git@github\.com:)?ryanhelms\//, '');
   if (name === DEFAULT_RULEBOOK_HUB || name === 'plugin-site-rulebook-hub' || name === 'plugin-rulebook-hub') {
     return name;
   }

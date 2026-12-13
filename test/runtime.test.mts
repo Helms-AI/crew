@@ -201,6 +201,21 @@ describe('Crew Node runtime (opus-bridge, prompt hooks, hub-loader, MCP)', () =>
     assert.equal(translateRulebookSummary({ ...summary, source: 'team', scope: 'global' }).source, 'global');
   });
 
+  it('keeps other owners and partial hub names distinct from known Rulebook sources', () => {
+    for (const source of [
+      'github:other/rulebook-global-hub',
+      'https://github.com/other/plugin-site-rulebook-hub.git',
+      'github:ryanhelms/plugin-rulebook-hub-backup',
+      '.rules/hub/rulebook-global-hub-next/global/shared.md',
+      'other/hub/plugin-rulebook-hub/global/shared.md',
+      'hub/plugin-site-rulebook-hub/../other/global/shared.md',
+    ]) {
+      const summary = translateRulebookSummary({ source, scope: 'hub', id: 'shared', title: 'Shared', severity: 'warn' });
+      assert.equal(summary.source, 'hub');
+      assert.deepEqual(summary.packs, [source]);
+    }
+  });
+
   it('prefers the public hub while preserving precedence for legacy materialized sources', async () => {
     const tmpRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'crew-hubs-'));
     try {

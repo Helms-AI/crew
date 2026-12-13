@@ -237,6 +237,57 @@ if (req.op === 'status') {
     }
   });
 
+  it('resolves shared SPI rule paths by hub precedence in either provider order', async () => {
+    const iso = makeIsolatedSpiEnv();
+    try {
+      const facade = new CrewFacade();
+      const base = 'plugin-rulebook-hub';
+      const site = 'plugin-site-rulebook-hub';
+      const current = 'rulebook-global-hub';
+      const formats = [
+        (hub: string): string => `github:ryanhelms/${hub}`,
+        (hub: string): string => `hub/${hub}/global/shared.md`,
+        (hub: string): string => `.rules/hub/${hub}/global/shared.md`,
+      ];
+      for (const format of formats) {
+        for (const [lower, higher] of [[base, site], [site, current]] as const) {
+          for (const order of [[lower, higher], [higher, lower]] as const) {
+            const spi = createSpiClientContainer({ env: iso.env, workspaceRoot: iso.tmpDir });
+            spi.inject<RulebookStatusParams | RulebookEffectiveRulesParams, RulebookStatusResult | RulebookEffectiveRulesResult>(
+              'rulebook-engine@0.1',
+              {
+                id: 'mixed-hubs',
+                contractVersion: '0.1.0',
+                features: ['status', 'effective-rules'],
+                invoke(op): RulebookStatusResult | RulebookEffectiveRulesResult {
+                  if (op === 'status') {
+                    return { initialized: true, hubSource: format(order[0]), inSync: true, ruleCount: order.length };
+                  }
+                  return {
+                    scope: 'merged',
+                    rules: order.map((hub) => ({
+                      id: 'global/shared.md', scope: 'hub', title: 'Shared', severity: 'warn', source: format(hub),
+                    })),
+                  };
+                },
+              },
+            );
+            const options = { env: iso.env, spi, includeGitStatus: false };
+            const ws = await probeWorkspaceWithSpi(iso.tmpDir, options);
+            assert.deepEqual(ws.subscribedHubs, [order[0]]);
+            const loaded = await loadWorkspaceAndHubRules(iso.tmpDir, options);
+            assert.deepEqual(loaded.rules.map((rule) => rule.source), order);
+            const policy = facade.compileRolePolicy('planner', ws, { extraRules: loaded.rules });
+            const winner = policy.rules.find((entry) => entry.rule.relPath === 'global/shared.md');
+            assert.equal(winner?.rule.source, higher);
+          }
+        }
+      }
+    } finally {
+      iso.cleanup();
+    }
+  });
+
   it('consumes swapped mock harness-discovery@1 and agent-invocation@0.1 providers in opus-bridge', async () => {
     const iso = makeIsolatedSpiEnv();
     try {

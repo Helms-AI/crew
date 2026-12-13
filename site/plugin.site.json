@@ -1,7 +1,7 @@
 {
   "name": "crew",
   "displayName": "Crew",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "headline": "Context-driven Role Skills across every agent harness",
   "summary": "Zero-dependency multi-harness plugin for Antigravity, Claude Code, and Codex with GoF/EIP context routing, Harness SPI v0.2 decoupling (rulebook-engine@0.1, harness-discovery@1, agent-invocation@0.1, dlp-sanitizer@0.1, context-provider@1), prompt hooks, and guarded Claude Opus designer delegation.",
   "marketplace": "ryanhelms/marketplace",
@@ -97,6 +97,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.2.5",
+      "date": "2026-12-13",
+      "summary": "Crew recognizes GitHub shorthand and Rulebook paths from SPI providers. The public rule wins over an older hub’s rule regardless of which arrives first."
+    },
     {
       "version": "0.2.4",
       "date": "2026-12-13",

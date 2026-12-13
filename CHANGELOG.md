@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-13)
+
+- Resolve GitHub shorthand and Rulebook paths before deduplicating SPI rules. The public hub takes precedence over older hubs regardless of provider response order.
+
 ## 0.2.4 (2026-12-13)
 
 - Use the public `plugin-full` pack from `ryanhelms/rulebook-global-hub`. Update routing, policy compilation and the workbench while preserving repository overrides and support for older hub names.

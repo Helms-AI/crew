@@ -506,7 +506,7 @@ export function registerSpiProvider(
     ...(descriptor.contractUri ? { contractUri: descriptor.contractUri } : {}),
     id: descriptor.id,
     name: descriptor.name || descriptor.id,
-    version: descriptor.version || '0.2.4',
+    version: descriptor.version || '0.2.5',
     enabled: descriptor.enabled !== false,
     priority: Number.isFinite(Number(descriptor.priority)) ? Number(descriptor.priority) : 100,
     stage: descriptor.stage || 'default',
@@ -1134,7 +1134,7 @@ export class SpiClientContainer {
   constructor(options: SpiClientOptions = {}) {
     this.env = options.env ?? process.env;
     this.workspaceRoot = options.workspaceRoot ?? null;
-    this.caller = options.caller ?? 'crew@0.2.4';
+    this.caller = options.caller ?? 'crew@0.2.5';
     this.defaultTimeoutMs = options.defaultTimeoutMs ?? 3000;
   }
 

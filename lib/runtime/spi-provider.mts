@@ -25,7 +25,7 @@ import {
 export const CREW_CONTEXT_PROVIDER_ID = 'crew' as const;
 export const CREW_CONTEXT_CONTRACT_ID = 'context-provider@1' as const;
 export const CREW_CONTEXT_CONTRACT_VERSION = '1.0.0' as const;
-export const CREW_PLUGIN_VERSION = '0.2.4' as const;
+export const CREW_PLUGIN_VERSION = '0.2.5' as const;
 
 const PLUGIN_ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 

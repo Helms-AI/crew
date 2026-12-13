@@ -5,9 +5,9 @@ description: How Crew merges repository overrides, the public plugin-full pack a
 status: stable
 tags: [rulebook, hubs, precedence, compilation, overrides]
 generated:
-  by: crew/0.2.4
-  at: "2026-12-13T05:52:16Z"
-stale_after: "2027-06-13T05:52:16Z"
+  by: crew/0.2.5
+  at: "2026-12-13T06:15:44Z"
+stale_after: "2027-06-13T06:15:44Z"
 ---
 
 # Rulebook Hub Compilation
@@ -17,6 +17,8 @@ Crew subscribes to the public `plugin-full` pack from [ryanhelms/rulebook-global
 For a target workspace, `loadWorkspaceAndHubRules` asks the `rulebook-engine@0.1` provider for `status` and `effective-rules` via Harness SPI. It also reads rules under `.rules/hub/` and local Markdown rules in `.rules/`. `PolicyAggregator` combines the available rules into a `CompiledRolePolicy` for each role.
 
 The router lists the workspace’s subscriptions once per known hub and ignores empty directories left after a sync. When no hubs are discovered, the router defaults to `rulebook-global-hub`. This fallback does not download rules or change the workspace.
+
+Crew recognizes known hub names in SPI responses, including GitHub shorthand such as `github:ryanhelms/rulebook-global-hub` and rule paths under `hub/<name>/` or `.rules/hub/<name>/`. It identifies the source before comparing rules with the same relative path. When an older hub and the public hub both supply a rule, the public rule wins regardless of response order. Other GitHub owners and partial names retain their original labels.
 
 ## Precedence Hierarchy (Highest Wins)
 
