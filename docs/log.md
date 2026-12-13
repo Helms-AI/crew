@@ -1,5 +1,9 @@
 # Documentation Log
 
+## 2026-12-13
+
+- Version 0.2.4 switches [Rulebook compilation](architecture/rulebook-compilation.md) and the workbench to `rulebook-global-hub`. The project and site use the public `plugin-full` pack, with refreshed lockfile and projections. Older hub inputs and repository overrides remain supported.
+
 ## 2026-12-12
 
 - Version 0.2.3 updates the [security auditor](roles/role-catalog.md) to check GitHub Actions access, deployment boundaries and native package reads.

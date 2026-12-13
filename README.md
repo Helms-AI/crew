@@ -1,6 +1,6 @@
 # Crew
 
-Context-driven multi-harness Role Skills engine for **Google Antigravity**, **Claude Code**, and **OpenAI Codex** — built on browser-native strict TypeScript (`erasableSyntaxOnly`), Gang of Four & Enterprise Integration Patterns, centralized `plugin-site-rulebook-hub` + `plugin-rulebook-hub` compilation, automatic turn-start prompt hooks, and guarded Claude Opus `designer` delegation.
+Crew routes tasks to role skills in **Google Antigravity**, **Claude Code**, and **OpenAI Codex**. It combines browser-native strict TypeScript, automatic prompt hooks and guarded Claude Opus `designer` delegation. Crew uses the public `plugin-full` pack from [ryanhelms/rulebook-global-hub](https://github.com/ryanhelms/rulebook-global-hub) and honors each workspace’s own rules.
 
 **Documentation:** [crew.helms.ai/docs](https://crew.helms.ai/docs) · [Knowledge Graph](https://crew.helms.ai/docs/graph) · [`/llms.txt`](https://crew.helms.ai/llms.txt)
 

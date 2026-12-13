@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 (2026-12-13)
+
+- Use the public `plugin-full` pack from `ryanhelms/rulebook-global-hub`. Update routing, policy compilation and the workbench while preserving repository overrides and support for older hub names.
+
 ## 0.2.3 (2026-12-12)
 
 - Correct the security auditor's deployment guidance for GitHub Actions secrets, repository overrides and native package access.

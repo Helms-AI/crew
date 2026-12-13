@@ -1,7 +1,7 @@
 {
   "name": "crew",
   "displayName": "Crew",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "headline": "Context-driven Role Skills across every agent harness",
   "summary": "Zero-dependency multi-harness plugin for Antigravity, Claude Code, and Codex with GoF/EIP context routing, Harness SPI v0.2 decoupling (rulebook-engine@0.1, harness-discovery@1, agent-invocation@0.1, dlp-sanitizer@0.1, context-provider@1), prompt hooks, and guarded Claude Opus designer delegation.",
   "marketplace": "ryanhelms/marketplace",
@@ -41,7 +41,7 @@
     {
       "kind": "skill",
       "name": "crew-planner",
-      "summary": "Feature and refactoring planner bound to plugin-site-rulebook-hub, GoF/EIP, strict TypeScript, and OKF 0.2 docs parity."
+      "summary": "Plans features and refactors using project rules, the public rulebook-global-hub plugin-full pack, GoF/EIP, strict TypeScript, and OKF 0.2 docs parity."
     },
     {
       "kind": "skill",
@@ -97,6 +97,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.2.4",
+      "date": "2026-12-13",
+      "summary": "Crew defaults to rulebook-global-hub and uses its public plugin-full pack. Existing hub subscriptions and repository overrides still work."
+    },
     {
       "version": "0.2.3",
       "date": "2026-12-12",

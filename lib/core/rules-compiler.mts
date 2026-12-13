@@ -1,23 +1,27 @@
 // EIP Recipient List + Aggregator for compiling effective per-role rule policies.
-// Merges repo-local .rules/, plugin-site-rulebook-hub, plugin-rulebook-hub, and crew-core packs
+// Merges repo-local .rules/, public and legacy hub sources, and crew-core packs
 // with deterministic precedence, glob matching, and override resolution.
 // 100% browser-native strict TypeScript — zero Node imports.
 
 import type { CrewEventBus } from './event-bus.mts';
 import { defaultRuleCatalog } from './rules-catalog.mts';
-import type {
-  CompiledRolePolicy,
-  CompiledRuleEntry,
-  RoleId,
-  RuleDocument,
-  RuleSourceKind,
-  WorkspaceSnapshot,
+import {
+  DEFAULT_RULEBOOK_HUB,
+  type CompiledRolePolicy,
+  type CompiledRuleEntry,
+  type RoleId,
+  type RuleDocument,
+  type RuleSourceKind,
+  type WorkspaceSnapshot,
 } from './types.mts';
 
 const SOURCE_PRECEDENCE: Readonly<Record<RuleSourceKind, number>> = {
   'crew-core': 100,
+  'global': 200,
   'plugin-rulebook-hub': 200,
+  'hub': 300,
   'plugin-site-rulebook-hub': 300,
+  [DEFAULT_RULEBOOK_HUB]: 350,
   'repo-local': 400,
 };
 

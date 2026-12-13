@@ -1,6 +1,6 @@
 ---
 name: crew-route
-description: "Context-driven master router for Crew Role Skills. Inspects workspace signals, touched files, and task intent to compose an ordered or parallel RoleRoutingSlip (architect, designer, planner, coder, reviewer, security-auditor, docs-steward) and bind effective plugin-site-rulebook-hub and plugin-rulebook-hub policies."
+description: "Context-driven master router for Crew Role Skills. Inspects workspace signals, touched files, and task intent to compose an ordered or parallel RoleRoutingSlip (architect, designer, planner, coder, reviewer, security-auditor, docs-steward) using workspace policies and the public rulebook-global-hub default."
 ---
 
 # Crew Context Router (`crew-route`)
@@ -15,7 +15,7 @@ Use `crew-route` whenever starting a non-trivial task, switching phases, or unsu
    - **Stage 2 (Planning):** `planner` (`crew-planner`) consolidates architectural boundaries, design outputs, and rulebook hub policies into a phased `ExecutionPlan`.
    - **Stage 3 (Implementation):** `coder` (`crew-coder`) executes the approved plan and repo patterns cleanly.
    - **Stage 4 (Verification Gates — parallel):** `reviewer` (`crew-reviewer`), `security-auditor` (`crew-security-auditor`), and `docs-steward` (`crew-docs-steward`).
-3. **Compile & Brief Each Active Role:** Call `crew_brief` (or `crew_compile_rules`) for each active stage so the role inherits merged rules (`repo .rules/` > `plugin-site-rulebook-hub` > `plugin-rulebook-hub` > `crew-core`).
+3. Call `crew_brief` or `crew_compile_rules` for each active stage. Repository overrides take precedence over subscribed hubs, followed by `crew-core`. Crew uses the `plugin-full` pack from `rulebook-global-hub` in this repository.
 4. **Audit Handoffs:** Before advancing from one stage to the next on high-risk or public-surface changes, run `crew_audit_handoff` to verify zero secret/path leaks, strict browser-native TS core purity, design floor compliance, and OKF 0.2 docs parity.
 
 ## Harness Notes

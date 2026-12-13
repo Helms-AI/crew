@@ -21,7 +21,7 @@ import { probeWorkspaceWithSpi } from './repo-probe.mts';
 import { createRuntimeDlpSanitizerPort, createSpiClientContainer } from './spi-port.mts';
 
 const SERVER_NAME = 'crew';
-const SERVER_VERSION = '0.2.3';
+const SERVER_VERSION = '0.2.4';
 const PROTOCOL_VERSION = '2024-11-05';
 
 interface JsonRpcRequest {
@@ -51,7 +51,7 @@ const TOOL_DEFINITIONS = [
   {
     name: 'crew_compile_rules',
     description:
-      'Compile the effective conflict-free rule policy for a specific Crew role by merging repo .rules/, plugin-site-rulebook-hub, plugin-rulebook-hub, and crew-core engineering packs.',
+      'Compile the effective policy for a Crew role from repo .rules/, subscribed hubs (default rulebook-global-hub), and crew-core engineering packs.',
     inputSchema: {
       type: 'object',
       required: ['role'],

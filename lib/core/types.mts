@@ -20,8 +20,13 @@ export type HarnessId = (typeof HARNESS_IDS)[number];
 export const DESIGN_MODES = ['helms-console', 'bespoke-hallmark', 'redesign', 'audit'] as const;
 export type DesignMode = (typeof DESIGN_MODES)[number];
 
+export const DEFAULT_RULEBOOK_HUB = 'rulebook-global-hub';
+
 export type RuleSourceKind =
   | 'repo-local'
+  | typeof DEFAULT_RULEBOOK_HUB
+  | 'hub'
+  | 'global'
   | 'plugin-site-rulebook-hub'
   | 'plugin-rulebook-hub'
   | 'crew-core';

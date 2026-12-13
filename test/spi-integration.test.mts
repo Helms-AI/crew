@@ -176,7 +176,7 @@ const req = JSON.parse(fs.readFileSync(0, 'utf8'));
 if (req.op === 'status') {
   console.log(JSON.stringify({ spi: '0.2', id: req.id, ok: true, result: { initialized: true, hubSource: 'swapped-exec-hub', inSync: true, ruleCount: 1 } }));
 } else if (req.op === 'effective-rules') {
-  console.log(JSON.stringify({ spi: '0.2', id: req.id, ok: true, result: { scope: 'merged', rules: [{ id: 'swapped-rule-1', scope: 'hub', title: 'Swapped Hub Architecture Invariant', severity: 'error', source: 'plugin-site-rulebook-hub', tags: ['architecture'] }] } }));
+  console.log(JSON.stringify({ spi: '0.2', id: req.id, ok: true, result: { scope: 'merged', rules: [{ id: 'swapped-rule-1', scope: 'hub', title: 'Swapped Hub Architecture Invariant', severity: 'error', source: 'rulebook-global-hub', tags: ['architecture'] }] } }));
 } else {
   console.log(JSON.stringify({ spi: '0.2', id: req.id, ok: false, error: { code: 'UNSUPPORTED_OP', message: 'unsupported' } }));
 }
@@ -199,7 +199,7 @@ if (req.op === 'status') {
       const loaded = await loadWorkspaceAndHubRules(REPO_ROOT, { env: iso.env });
       assert.equal(loaded.rulebookProvider, 'swapped-rulebook-exec');
       assert.equal(loaded.rulebookStatus?.hubSource, 'swapped-exec-hub');
-      assert.ok(loaded.rules.some((r) => r.title === 'Swapped Hub Architecture Invariant'));
+      assert.equal(loaded.rules.find((r) => r.title === 'Swapped Hub Architecture Invariant')?.source, 'rulebook-global-hub');
 
       // Also test injected swap for effective-rules
       const spi2 = createSpiClientContainer({ env: iso.env, workspaceRoot: REPO_ROOT });
@@ -231,7 +231,7 @@ if (req.op === 'status') {
       );
       const loadedBeta = await loadWorkspaceAndHubRules(REPO_ROOT, { env: iso.env, spi: spi2 });
       assert.equal(loadedBeta.rulebookProvider, 'injected-rulebook-beta');
-      assert.ok(loadedBeta.rules.some((r) => r.title === 'Injected Beta Rule'));
+      assert.equal(loadedBeta.rules.find((r) => r.title === 'Injected Beta Rule')?.source, 'plugin-rulebook-hub');
     } finally {
       iso.cleanup();
     }

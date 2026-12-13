@@ -6,12 +6,13 @@ import type {
   AntigravityPreInvocationHookOutput,
   ClaudeUserPromptHookOutput,
 } from '../../../lib/core/hook-formatter.mts';
-import type {
-  CompiledRolePolicy,
-  DesignConflictResolution,
-  RoleId,
-  TaskEnvelope,
-  WorkspaceSnapshot,
+import {
+  DEFAULT_RULEBOOK_HUB,
+  type CompiledRolePolicy,
+  type DesignConflictResolution,
+  type RoleId,
+  type TaskEnvelope,
+  type WorkspaceSnapshot,
 } from '../../../lib/core/types.mts';
 
 export interface WorkbenchPreset {
@@ -34,7 +35,7 @@ const HELMS_PLUGIN_WORKSPACE: WorkspaceSnapshot = {
   hasHelmsTokens: true,
   hasHelmsDocs: true,
   hasPreCommitHook: true,
-  subscribedHubs: ['plugin-site-rulebook-hub'],
+  subscribedHubs: [DEFAULT_RULEBOOK_HUB],
   touchedPaths: ['lib/core/router.mts', 'site/src/components/organisms/CrewWorkbench.tsx', 'docs/roles/role-catalog.md'],
   dependencies: ['@helms-ai/docs', '@helms-ai/tokens', '@helms-ai/ui', 'react', 'typescript', 'vite'],
 };

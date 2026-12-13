@@ -13,7 +13,7 @@ import type {
   RulebookStatusParams,
   RulebookStatusResult,
 } from '../core/spi-contracts.mts';
-import type { RoleId, RuleDocument, RuleMode, RuleSourceKind } from '../core/types.mts';
+import { DEFAULT_RULEBOOK_HUB, type RoleId, type RuleDocument, type RuleMode, type RuleSourceKind } from '../core/types.mts';
 import { createSpiClientContainer, type SpiClientContainer } from './spi-port.mts';
 
 const ALL_ROLES: readonly RoleId[] = [
@@ -250,21 +250,26 @@ function loadRulesFromDir(
   return docs;
 }
 
+// Rulebook status may identify a subscription by remote URL while summaries use a hub name.
+export function knownHubSource(source: string): RuleSourceKind | undefined {
+  const name = source.trim().toLowerCase().replace(/\/$/, '').replace(/\.git$/, '')
+    .replace(/^(?:https:\/\/github\.com\/|git@github\.com:)?ryanhelms\//, '');
+  if (name === DEFAULT_RULEBOOK_HUB || name === 'plugin-site-rulebook-hub' || name === 'plugin-rulebook-hub') {
+    return name;
+  }
+  return undefined;
+}
+
 function mapRuleSourceKind(summary: RulebookRuleSummary): RuleSourceKind {
   const src = (summary.source ?? '').toLowerCase();
   const scope = summary.scope.toLowerCase();
   if (scope === 'workspace' || scope === 'repo-local' || src === 'repo-local') {
     return 'repo-local';
   }
-  if (src.includes('plugin-rulebook-hub')) {
-    return 'plugin-rulebook-hub';
-  }
-  if (src.includes('plugin-site-rulebook-hub') || scope === 'hub') {
-    return 'plugin-site-rulebook-hub';
-  }
-  if (scope === 'global') {
-    return 'plugin-rulebook-hub';
-  }
+  const known = knownHubSource(src);
+  if (known) return known;
+  // Keep other named providers distinct from the public default, including when paths collide.
+  if (scope === 'hub' || scope === 'global') return src ? scope : DEFAULT_RULEBOOK_HUB;
   return 'crew-core';
 }
 
@@ -367,9 +372,12 @@ export async function loadWorkspaceAndHubRules(
         rules.push(doc);
       }
     }
-    if (rulebookStatus?.hubSource || translated.length > 0) {
+    const hub = rulebookStatus?.hubSource?.trim() || effectiveOutcome.result.rules.find(
+      (rule) => rule.scope === 'hub' && rule.source,
+    )?.source;
+    if (hub || translated.some((rule) => rule.source === DEFAULT_RULEBOOK_HUB)) {
       discoveredHubs.push({
-        name: rulebookStatus?.hubSource ?? 'rulebook-engine',
+        name: hub ? knownHubSource(hub) ?? hub : DEFAULT_RULEBOOK_HUB,
         location: `spi:${effectiveOutcome.provider}`,
         ruleCount: translated.length,
         provider: effectiveOutcome.provider,
@@ -382,8 +390,7 @@ export async function loadWorkspaceAndHubRules(
   if (fs.existsSync(materializedHubRoot)) {
     for (const ent of fs.readdirSync(materializedHubRoot, { withFileTypes: true })) {
       if (!ent.isDirectory()) continue;
-      const source: RuleSourceKind =
-        ent.name === 'plugin-rulebook-hub' ? 'plugin-rulebook-hub' : 'plugin-site-rulebook-hub';
+      const source = knownHubSource(ent.name) ?? 'hub';
       const loaded = loadRulesFromDir(path.join(materializedHubRoot, ent.name), source, ent.name);
       for (const doc of loaded) {
         if (!seenIds.has(doc.id)) {

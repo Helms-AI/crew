@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { RulebookStatusParams, RulebookStatusResult } from '../core/spi-contracts.mts';
 import { helmsPackage, type WorkspaceSnapshot } from '../core/types.mts';
+import { knownHubSource } from './hub-loader.mts';
 import { createSpiClientContainer, type SpiClientContainer } from './spi-port.mts';
 
 function readJsonSafe(filePath: string): Record<string, unknown> | null {
@@ -37,14 +38,17 @@ function collectSubscribedHubs(repoDir: string, rulebookHubSource?: string | nul
   const hubs = new Set<string>();
 
   if (rulebookHubSource && rulebookHubSource.trim()) {
-    hubs.add(rulebookHubSource.trim());
+    hubs.add(knownHubSource(rulebookHubSource) ?? rulebookHubSource.trim());
   }
 
   const hubDir = path.join(repoDir, '.rules', 'hub');
   if (fs.existsSync(hubDir)) {
     try {
       for (const ent of fs.readdirSync(hubDir, { withFileTypes: true })) {
-        if (ent.isDirectory()) hubs.add(ent.name);
+        if (!ent.isDirectory()) continue;
+        // A sync can remove all rules from a retired hub but leave its empty subdirectories.
+        const entries = fs.readdirSync(path.join(hubDir, ent.name), { withFileTypes: true, recursive: true });
+        if (entries.some((file) => file.isFile() && /\.(?:md|json)$/.test(file.name))) hubs.add(ent.name);
       }
     } catch {
       // ignore unreadable directory

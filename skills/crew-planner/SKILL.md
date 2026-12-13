@@ -1,6 +1,6 @@
 ---
 name: crew-planner
-description: "Execute Crew feature and refactoring planning grounded in centralized plugin-site-rulebook-hub and plugin-rulebook-hub rules, browser-native strict TypeScript, GoF and Enterprise Integration Patterns, Atomic Design, security hygiene, OKF 0.2 docs parity, and verification gates."
+description: "Plan features and refactors with the public rulebook-global-hub plugin-full pack, browser-native strict TypeScript, GoF and Enterprise Integration Patterns, Atomic Design, security hygiene, OKF 0.2 docs parity, and verification gates."
 ---
 
 # Crew Planner (`crew-planner`)
@@ -9,7 +9,7 @@ Use `crew-planner` before writing code on any new feature, architectural change,
 
 ## Workflow
 
-1. **Compile Effective Policy:** Run `crew_brief(role: "planner", prompt, repo_dir)` to pull merged rules from the target repo's `.rules/`, `plugin-site-rulebook-hub`, `plugin-rulebook-hub`, and `crew-core`.
+1. Run `crew_brief(role: "planner", prompt, repo_dir)` to merge the target repository’s `.rules/`, subscribed hubs and `crew-core`. Crew defaults to `rulebook-global-hub`.
 2. **Audit Existing Reality First:** Inspect actual manifests, `tsconfig.json`, `vendor.json`, `site/deploy.config.json`, existing modules, and tests before proposing new abstractions. Never duplicate existing utilities or UI primitives.
 3. **Compose Required Upstream Inputs:**
    - If module/system boundaries, state, IPC, or routing patterns change, pair with `crew-architect` first.

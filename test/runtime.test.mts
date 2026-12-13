@@ -10,7 +10,7 @@ import {
   handleAntigravityPreInvocationHook,
   handleClaudeUserPromptHook,
 } from '../lib/runtime/hook-runner.mts';
-import { loadWorkspaceAndHubRules } from '../lib/runtime/hub-loader.mts';
+import { loadWorkspaceAndHubRules, translateRulebookSummary } from '../lib/runtime/hub-loader.mts';
 import { dispatchMcpTool } from '../lib/runtime/mcp-server.mts';
 import {
   delegateDesignerToOpus,
@@ -185,6 +185,53 @@ describe('Crew Node runtime (opus-bridge, prompt hooks, hub-loader, MCP)', () =>
       assert.deepEqual(toolRound, {});
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('recognizes the public Rulebook source and defaults unlabelled hub and global SPI rules to it', () => {
+    const summary = { scope: 'hub', id: 'core', title: 'Core', severity: 'warn' } as const;
+    const remote = 'https://github.com/ryanhelms/rulebook-global-hub.git';
+    assert.equal(translateRulebookSummary(summary).source, 'rulebook-global-hub');
+    assert.equal(translateRulebookSummary({ ...summary, scope: 'global' }).source, 'rulebook-global-hub');
+    assert.equal(translateRulebookSummary({ ...summary, source: remote }).source, 'rulebook-global-hub');
+    assert.equal(translateRulebookSummary({ ...summary, source: remote, scope: 'workspace' }).source, 'repo-local');
+    const custom = translateRulebookSummary({ ...summary, source: 'team-hub' });
+    assert.equal(custom.source, 'hub');
+    assert.deepEqual(custom.packs, ['team-hub']);
+    assert.equal(translateRulebookSummary({ ...summary, source: 'team', scope: 'global' }).source, 'global');
+  });
+
+  it('prefers the public hub while preserving precedence for legacy materialized sources', async () => {
+    const tmpRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'crew-hubs-'));
+    try {
+      const sources = ['plugin-rulebook-hub', 'plugin-site-rulebook-hub', 'rulebook-global-hub'];
+      for (const source of sources) {
+        const dir = path.join(tmpRepo, '.rules', 'hub', source, 'global');
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, 'shared.md'), `# Shared\n\n- ${source}\n`);
+      }
+      const loaded = await loadWorkspaceAndHubRules(tmpRepo, { HARNESS_SPI_HOME: path.join(tmpRepo, 'spi') });
+      assert.deepEqual(loaded.rules.map((rule) => rule.source).sort(), sources);
+      const facade = new CrewFacade();
+      const workspace = createEmptyWorkspaceSnapshot('mixed');
+      const current = facade.compileRolePolicy('planner', workspace, { extraRules: loaded.rules });
+      const winner = current.rules.find((entry) => entry.rule.relPath === 'global/shared.md');
+      assert.equal(winner?.rule.source, 'rulebook-global-hub');
+      assert.equal(winner?.shadowedIds.length, 2);
+      const legacy = facade.compileRolePolicy('planner', workspace, {
+        extraRules: loaded.rules.filter((rule) => rule.source !== 'rulebook-global-hub'),
+      });
+      assert.equal(legacy.rules.find((entry) => entry.rule.relPath === 'global/shared.md')?.rule.source, 'plugin-site-rulebook-hub');
+      for (const source of sources.slice(0, 2)) {
+        fs.unlinkSync(path.join(tmpRepo, '.rules', 'hub', source, 'global', 'shared.md'));
+      }
+      const afterSync = probeWorkspace(tmpRepo, {
+        includeGitStatus: false,
+        rulebookHubSource: 'https://github.com/ryanhelms/rulebook-global-hub.git',
+      });
+      assert.deepEqual(afterSync.subscribedHubs, ['rulebook-global-hub']);
+    } finally {
+      fs.rmSync(tmpRepo, { recursive: true, force: true });
     }
   });
 

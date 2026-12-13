@@ -5,6 +5,7 @@ import type { CrewEventBus } from './event-bus.mts';
 import { ContextSignalPipeline } from './pipeline.mts';
 import { inferDesignMode } from './signals.mts';
 import {
+  DEFAULT_RULEBOOK_HUB,
   ROLE_IDS,
   SCHEMA_VERSION,
   type HarnessId,
@@ -283,7 +284,7 @@ export class ContextRoleRouter {
     const designMode = inferDesignMode(prompt, workspace);
 
     const activePacks = [
-      ...(workspace.subscribedHubs.length > 0 ? workspace.subscribedHubs : ['plugin-site-rulebook-hub']),
+      ...(workspace.subscribedHubs.length > 0 ? workspace.subscribedHubs : [DEFAULT_RULEBOOK_HUB]),
       'crew-engineering',
       ...(activeRoleSet.has('designer') ? ['crew-design'] : []),
     ];

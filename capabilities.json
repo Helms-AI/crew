@@ -1,7 +1,7 @@
 {
   "spiVersion": "0.2",
   "plugin": "crew",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "provides": [
     {
       "contract": "context-provider@1",

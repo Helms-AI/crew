@@ -21,7 +21,7 @@ const HELMS_WS: WorkspaceSnapshot = {
   hasHelmsTokens: true,
   hasHelmsDocs: true,
   hasPreCommitHook: true,
-  subscribedHubs: ['plugin-site-rulebook-hub'],
+  subscribedHubs: ['rulebook-global-hub'],
   touchedPaths: ['lib/core/router.mts', 'site/src/App.tsx'],
   dependencies: ['@helms-ai/tokens', '@helms-ai/ui', '@helms-ai/docs'],
 };
@@ -85,20 +85,29 @@ describe('Crew browser-native core (lib/core/*.mts)', () => {
     assert.equal(bespoke.explicitWaivers.length, 0);
   });
 
-  it('compiles rules with repo-local > plugin-site-rulebook-hub > plugin-rulebook-hub > crew-core precedence and honors overrides', () => {
+  it('defaults to the public hub only when the workspace has no subscriptions', () => {
+    const facade = new CrewFacade();
+    const fallback = facade.routeTask('Plan a patch', createEmptyWorkspaceSnapshot('empty'));
+    assert.equal(fallback.routingSlip.activePacks[0], 'rulebook-global-hub');
+    const custom = facade.routeTask('Plan a patch', { ...HELMS_WS, subscribedHubs: ['team-hub'] });
+    assert.equal(custom.routingSlip.activePacks[0], 'team-hub');
+    assert.ok(!custom.routingSlip.activePacks.includes('rulebook-global-hub'));
+  });
+
+  it('applies local overrides to public hub rules', () => {
     const facade = new CrewFacade();
     const extraRules: readonly RuleDocument[] = [
       {
-        id: 'plugin-rulebook-hub:global/core.md',
+        id: 'rulebook-global-hub:global/core.md',
         relPath: 'global/core.md',
-        title: 'Older Hub Core',
+        title: 'Public Hub Core',
         description: 'Lower-precedence hub rule',
-        source: 'plugin-rulebook-hub',
+        source: 'rulebook-global-hub',
         mode: 'always',
         priority: 10,
         paths: [],
         roles: ['planner'],
-        packs: ['base'],
+        packs: ['plugin-full'],
         tags: ['core'],
         directives: ['Older directive'],
       },
@@ -114,7 +123,7 @@ describe('Crew browser-native core (lib/core/*.mts)', () => {
         roles: ['planner'],
         packs: ['repo-local'],
         tags: ['core'],
-        overrides: 'hub/plugin-site-rulebook-hub/global/core.md',
+        overrides: 'hub/rulebook-global-hub/global/core.md',
         directives: ['Repo-local winning directive'],
       },
     ];
