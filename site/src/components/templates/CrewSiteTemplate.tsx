@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { PluginSiteTemplate, SectionBand } from '@helms-ai/ui';
+import { openSourceLink } from '../../templates/GuideSite';
 import type { PluginSiteConfig, PluginVersionMeta } from '../../types';
 
 export interface CrewSiteTemplateProps {
@@ -27,11 +28,12 @@ export function CrewSiteTemplate({
   docsView,
   workbenchSlot,
   searchModalSlot,
-}: CrewSiteTemplateProps) {
+}: CrewSiteTemplateProps): ReactElement {
   return (
     <>
       <PluginSiteTemplate
         config={config}
+        extraNavLinks={[openSourceLink(config.name)]}
         meta={meta}
         hasDocs={hasDocs}
         docsConceptCount={docsConceptCount}
