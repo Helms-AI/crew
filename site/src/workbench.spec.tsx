@@ -8,7 +8,7 @@ const TEST_META = {
   tag: 'v0.1.0',
   commit: 'abc1234',
   builtAt: '2026-12-11T00:00:00Z',
-  marketplace: 'ryanhelms/marketplace',
+  marketplace: 'Helms-AI/marketplace',
   source: 'plugin.json',
 };
 

@@ -2,7 +2,7 @@
   "configured": true,
   "pluginName": "crew",
   "repository": "https://github.com/Helms-AI/crew",
-  "marketplace": "ryanhelms/marketplace",
+  "marketplace": "Helms-AI/marketplace",
   "marketplaceAlias": "ryanhelms",
   "sitePath": "site",
   "pluginPath": ".",

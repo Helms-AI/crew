@@ -348,7 +348,7 @@ export function registerCrewContextProvider(options: RegisterCrewProviderOptions
         path: scriptPath,
       },
       metadata: {
-        registeredBy: `ryanhelms/crew@${CREW_PLUGIN_VERSION}`,
+        registeredBy: `Helms-AI/crew@${CREW_PLUGIN_VERSION}`,
       },
     },
     env,

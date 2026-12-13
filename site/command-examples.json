@@ -36,7 +36,7 @@
       }
     ]
   },
-  "claude plugin marketplace add ryanhelms/marketplace\nclaude plugin install crew@ryanhelms": "Add ryanhelms/marketplace to Claude Code and install Crew from that catalog.",
+  "claude plugin marketplace add Helms-AI/marketplace\nclaude plugin install crew@ryanhelms": "Add Helms-AI/marketplace to Claude Code and install Crew from that catalog.",
   "node scripts/crew.mts status --repo .\nnode scripts/crew.mts route \"Design a new Atomic Design dashboard widget and add strict TS tests\" --repo .": {
     "harnessPrompt": "Check Crew’s status here, then route a new Atomic Design dashboard widget and strict TypeScript tests to the right roles.",
     "steps": [

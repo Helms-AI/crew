@@ -2,6 +2,8 @@
 
 ## 2026-12-13
 
+- Updated GitHub links and setup examples for the repositories now owned by Helms-AI. The installed marketplace alias remains `ryanhelms`.
+
 - Added [Plugin Forge checks](getting-started/overview.md#repository-checks) for staged changes and pull requests.
 - Version 0.2.5 preserves [Rulebook precedence](architecture/rulebook-compilation.md) when SPI providers identify hubs by GitHub shorthand or rule paths. The public default stays the same.
 - Version 0.2.4 switches [Rulebook compilation](architecture/rulebook-compilation.md) and the workbench to `rulebook-global-hub`. The project and site use the public `plugin-full` pack, with refreshed lockfile and projections. Older hub inputs and repository overrides remain supported.

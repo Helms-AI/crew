@@ -1,5 +1,5 @@
 {
-  "$comment": "Vendored into ryanhelms/marketplace by CI; test/ and site/ are excluded from the marketplace copy.",
+  "$comment": "Vendored into Helms-AI/marketplace by CI; test/ and site/ are excluded from the marketplace copy.",
   "enabled": true,
   "test": "npm test",
   "output": [

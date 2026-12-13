@@ -9,13 +9,13 @@ Crew routes tasks to role skills in **Google Antigravity**, **Claude Code**, and
 ### Claude Code
 
 ```bash
-/plugin install crew --marketplace ryanhelms/marketplace
+/plugin install crew --marketplace Helms-AI/marketplace
 ```
 
 ### OpenAI Codex
 
 ```bash
-codex plugin marketplace add https://github.com/ryanhelms/marketplace
+codex plugin marketplace add https://github.com/Helms-AI/marketplace
 # Then enable crew@ryanhelms via /plugins
 ```
 

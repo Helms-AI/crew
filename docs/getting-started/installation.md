@@ -6,8 +6,8 @@ status: stable
 tags: [installation, quickstart, claude-code, codex, antigravity]
 generated:
   by: crew/0.1.0
-  at: "2026-12-11T02:05:00Z"
-stale_after: "2027-06-11T00:00:00Z"
+  at: "2026-12-13T22:08:00Z"
+stale_after: "2027-06-13T22:08:00Z"
 ---
 
 # Installation & Quickstart
@@ -17,13 +17,13 @@ Crew ships lockstep manifests for Claude Code (`.claude-plugin/plugin.json`), Op
 ## Claude Code
 
 ```bash
-/plugin install crew --marketplace ryanhelms/marketplace
+/plugin install crew --marketplace Helms-AI/marketplace
 ```
 
 Or via the CLI:
 
 ```bash
-claude plugin marketplace add ryanhelms/marketplace
+claude plugin marketplace add Helms-AI/marketplace
 claude plugin install crew@ryanhelms
 ```
 
@@ -32,14 +32,14 @@ Restart Claude Code after installation so the `crew` stdio MCP server (`.mcp.jso
 ## OpenAI Codex
 
 ```bash
-codex plugin marketplace add https://github.com/ryanhelms/marketplace
+codex plugin marketplace add https://github.com/Helms-AI/marketplace
 ```
 
 Then enable `crew@ryanhelms` in `/plugins`. Codex uses Crew's inline root-resolving `.mcp.json` launcher and native `skills/` directory with zero local hook trust prompts.
 
 ## Google Antigravity
 
-Copy `plugins/crew` from `ryanhelms/marketplace` into `~/.gemini/config/plugins/crew` (or register the repo path in `~/.gemini/config/plugins.json`). Native `.antigravity-plugin/plugin.json`, `mcp_config.json`, and root `hooks.json` (`PreInvocation`) are included.
+Copy `plugins/crew` from `Helms-AI/marketplace` into `~/.gemini/config/plugins/crew` (or register the repo path in `~/.gemini/config/plugins.json`). Native `.antigravity-plugin/plugin.json`, `mcp_config.json`, and root `hooks.json` (`PreInvocation`) are included.
 
 ## Verify Your Setup
 
