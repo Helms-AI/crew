@@ -19,6 +19,7 @@
         "CODEX_HOME",
         "GEMINI_CONFIG_DIR",
         "CREW_OPUS_DELEGATE",
+        "CREW_READ_ONLY",
         "CREW_HUB_ROOT",
         "RULEBOOK_HOME",
         "ANTHROPIC_API_KEY"

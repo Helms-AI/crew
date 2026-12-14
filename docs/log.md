@@ -1,5 +1,9 @@
 # Documentation Log
 
+## 2026-12-14
+
+- Adopted `OperationSpec v1` (`operations.spec.json`), unified zero-dependency in-process `MCP / CLI -> API` operation dispatch (`lib/runtime/operations.mts`) with `x-mcp-read-only` / `CREW_READ_ONLY=true` support, and added the 5-layer conformance test suite (`test/mcp-kit-conformance.test.mts`) covering strict TypeScript, coverage, black-box stdio TCK (`Content-Length` + NDJSON + CLI ↔ MCP parity), golden tool schema parity, and real `.mcp.json` launcher smoke testing.
+
 ## 2026-12-13
 
 - Updated GitHub links and setup examples for the repositories now owned by Helms-AI. The installed marketplace alias remains `ryanhelms`.

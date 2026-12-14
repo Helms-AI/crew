@@ -11,6 +11,7 @@
     "hooks.json",
     "hooks",
     "capabilities.json",
+    "operations.spec.json",
     "lib",
     "scripts",
     "skills",

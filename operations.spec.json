@@ -1,0 +1,398 @@
+{
+  "specVersion": "1.0.0",
+  "service": {
+    "name": "crew",
+    "toolPrefix": "crew_",
+    "version": "0.2.5",
+    "description": "Context-driven multi-harness Role Skills engine for Google Antigravity, Claude Code, and OpenAI Codex with dynamic GoF/EIP routing, centralized rulebook-hub compilation, prompt hooks, and guarded Claude Opus designer delegation."
+  },
+  "operations": [
+    {
+      "id": "crew.route",
+      "cli": {
+        "path": ["route"],
+        "summary": "Route a task prompt into a TaskEnvelope, dynamic RoleRoutingSlip, and DesignMode."
+      },
+      "mcp": {
+        "name": "crew_route",
+        "title": "Route Crew Task",
+        "description": "Analyze workspace signals, touched files, and task intent to produce a TaskEnvelope, dynamic RoleRoutingSlip, execution Composite plan, and DesignMode (helms-console vs bespoke-hallmark).",
+        "readOnlyDescription": "Read-only routing analysis: inspect workspace signals, touched files, and task intent to produce a TaskEnvelope, dynamic RoleRoutingSlip, and DesignMode without modifying files."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": ["prompt"],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "Task description or user prompt."
+          },
+          "repo_dir": {
+            "type": "string",
+            "description": "Absolute path to target repository (defaults to cwd)."
+          },
+          "harness": {
+            "type": "string",
+            "enum": ["antigravity", "claude", "codex", "cli", "browser"]
+          },
+          "touched_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "force_roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "architect",
+                "designer",
+                "planner",
+                "coder",
+                "reviewer",
+                "security-auditor",
+                "docs-steward"
+              ]
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "correlationId",
+          "sourceHarness",
+          "prompt",
+          "workspace",
+          "routingSlip",
+          "payload"
+        ],
+        "properties": {
+          "schemaVersion": { "type": "string" },
+          "correlationId": { "type": "string" },
+          "sourceHarness": { "type": "string" },
+          "prompt": { "type": "string" },
+          "workspace": { "type": "object" },
+          "routingSlip": { "type": "object" },
+          "payload": { "type": "object" },
+          "createdAt": { "type": "string" }
+        }
+      }
+    },
+    {
+      "id": "crew.compile-rules",
+      "cli": {
+        "path": ["compile"],
+        "summary": "Compile effective policy for a Crew role from repo .rules/, subscribed hubs, and crew-core packs."
+      },
+      "mcp": {
+        "name": "crew_compile_rules",
+        "title": "Compile Role Policy",
+        "description": "Compile the effective policy for a Crew role from repo .rules/, subscribed hubs (default rulebook-global-hub), and crew-core engineering packs.",
+        "readOnlyDescription": "Read-only policy compilation: resolve effective rules for a Crew role from repo .rules/, subscribed hubs, and crew-core packs without writing files."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": ["role"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "architect",
+              "designer",
+              "planner",
+              "coder",
+              "reviewer",
+              "security-auditor",
+              "docs-steward"
+            ]
+          },
+          "repo_dir": {
+            "type": "string",
+            "description": "Target repository path (defaults to cwd)."
+          },
+          "touched_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["policy", "discoveredHubs", "repoLocalRuleCount", "rulebookProvider"],
+        "properties": {
+          "policy": { "type": "object" },
+          "discoveredHubs": { "type": "array", "items": { "type": "object" } },
+          "repoLocalRuleCount": { "type": "integer" },
+          "rulebookProvider": { "type": ["string", "null"] }
+        }
+      }
+    },
+    {
+      "id": "crew.brief",
+      "cli": {
+        "path": ["brief"],
+        "summary": "Produce an executable RoleBriefing with compiled directives, deliverables, and verification commands."
+      },
+      "mcp": {
+        "name": "crew_brief",
+        "title": "Create Role Briefing",
+        "description": "Produce an executable RoleBriefing with compiled hub/core directives, required deliverables, inherited mementos, and verification commands for a Crew role.",
+        "readOnlyDescription": "Read-only role briefing: generate an executable RoleBriefing with compiled directives, required deliverables, and verification commands without modifying workspace files."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": ["role", "prompt"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "architect",
+              "designer",
+              "planner",
+              "coder",
+              "reviewer",
+              "security-auditor",
+              "docs-steward"
+            ]
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "repo_dir": {
+            "type": "string"
+          },
+          "correlation_id": {
+            "type": "string"
+          },
+          "touched_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "role",
+          "title",
+          "backend",
+          "objective",
+          "policy",
+          "inheritedArtifacts",
+          "requiredDeliverables",
+          "verificationCommands"
+        ],
+        "properties": {
+          "role": { "type": "string" },
+          "title": { "type": "string" },
+          "backend": { "type": "string" },
+          "objective": { "type": "string" },
+          "policy": { "type": "object" },
+          "inheritedArtifacts": { "type": "array", "items": { "type": "string" } },
+          "requiredDeliverables": { "type": "array", "items": { "type": "string" } },
+          "verificationCommands": { "type": "array", "items": { "type": "string" } },
+          "designMode": { "type": "string" }
+        }
+      }
+    },
+    {
+      "id": "crew.delegate-designer",
+      "cli": {
+        "path": ["design"],
+        "summary": "Delegate visual/UI design to an isolated Claude Opus session."
+      },
+      "mcp": {
+        "name": "crew_delegate_designer",
+        "title": "Delegate Designer to Opus",
+        "description": "[WRITE] Delegate visual/UI design to an isolated Claude Opus session (Mobbin MCP + frontend-design + Hallmark + @helms-ai/tokens/ui) and return a schema-validated DesignerOutputEnvelope JSON.",
+        "readOnlyDescription": "Disabled in read-only mode because designer delegation can invoke Claude Opus with workspace edits."
+      },
+      "policy": {
+        "access": "write",
+        "audit": true,
+        "idempotent": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": ["prompt"],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "UI/UX design brief or target screen/component description."
+          },
+          "repo_dir": {
+            "type": "string",
+            "description": "Target repository path (defaults to cwd)."
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["helms-console", "bespoke-hallmark", "redesign", "audit"]
+          },
+          "permission_mode": {
+            "type": "string",
+            "enum": ["plan", "acceptEdits"],
+            "description": "Defaults to \"plan\" (spec-only read-only). Set \"acceptEdits\" to allow file edits + sloplint."
+          },
+          "effort": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "xhigh", "max"]
+          },
+          "max_budget_usd": {
+            "type": "number",
+            "description": "Maximum USD budget cap (defaults to 2.00)."
+          },
+          "run_sloplint": {
+            "type": "boolean",
+            "description": "Request sloplint.mjs --render verification in edit mode."
+          },
+          "target_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["ok"],
+        "properties": {
+          "ok": { "type": "boolean" },
+          "output": { "type": "object" },
+          "code": { "type": "string" },
+          "error": { "type": "string" }
+        }
+      }
+    },
+    {
+      "id": "crew.audit-handoff",
+      "cli": {
+        "path": ["audit"],
+        "summary": "Run Crew GoF Admission Chain checks on a role artifact or diff summary."
+      },
+      "mcp": {
+        "name": "crew_audit_handoff",
+        "title": "Audit Role Handoff",
+        "description": "Run Crew GoF Admission Chain checks (secret/personal-path hygiene, browser-native strict TS core purity, design floor invariants, and code-to-docs parity) on a role artifact or diff summary.",
+        "readOnlyDescription": "Read-only handoff audit: evaluate Crew GoF Admission Chain checks (DLP hygiene, core purity, design floor, docs parity) without modifying files."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": ["role", "content"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "architect",
+              "designer",
+              "planner",
+              "coder",
+              "reviewer",
+              "security-auditor",
+              "docs-steward"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "repo_dir": {
+            "type": "string"
+          },
+          "touched_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["ok", "role", "findings", "stagesRun"],
+        "properties": {
+          "ok": { "type": "boolean" },
+          "role": { "type": "string" },
+          "findings": { "type": "array" },
+          "stagesRun": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    {
+      "id": "crew.status",
+      "cli": {
+        "path": ["status"],
+        "summary": "Inspect workspace markers, discovered rulebook hubs, Crew role registry, and Opus designer readiness."
+      },
+      "mcp": {
+        "name": "crew_status",
+        "title": "Inspect Crew Status",
+        "description": "Inspect workspace markers, discovered rulebook hubs, Crew role registry, and Claude Opus designer environment readiness (CLI, Mobbin MCP, frontend-design, Hallmark).",
+        "readOnlyDescription": "Read-only status probe: inspect workspace markers, discovered rulebook hubs, Crew role registry, and Claude Opus designer readiness without side effects."
+      },
+      "policy": {
+        "access": "read",
+        "idempotent": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo_dir": {
+            "type": "string",
+            "description": "Target repository path (defaults to cwd)."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "server",
+          "workspace",
+          "roles",
+          "discoveredHubs",
+          "repoLocalRuleCount",
+          "rulebookProvider",
+          "designerEnvironment"
+        ],
+        "properties": {
+          "server": {
+            "type": "object",
+            "required": ["name", "version"],
+            "properties": {
+              "name": { "type": "string" },
+              "version": { "type": "string" }
+            }
+          },
+          "workspace": { "type": "object" },
+          "roles": { "type": "array" },
+          "discoveredHubs": { "type": "array", "items": { "type": "object" } },
+          "repoLocalRuleCount": { "type": "integer" },
+          "rulebookProvider": { "type": ["string", "null"] },
+          "designerEnvironment": { "type": "object" }
+        }
+      }
+    }
+  ]
+}
