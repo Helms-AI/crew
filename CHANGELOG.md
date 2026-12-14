@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (2026-12-14)
+
+- Install commands use the `helms-ai` marketplace name. The marketplace catalog was renamed from `ryanhelms`.
+
 ## 0.2.5 (2026-12-13)
 
 - Resolve GitHub shorthand and Rulebook paths before deduplicating SPI rules. The public hub takes precedence over older hubs regardless of provider response order.

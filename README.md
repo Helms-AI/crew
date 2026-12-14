@@ -16,7 +16,7 @@ Crew routes tasks to role skills in **Google Antigravity**, **Claude Code**, and
 
 ```bash
 codex plugin marketplace add https://github.com/Helms-AI/marketplace
-# Then enable crew@ryanhelms via /plugins
+# Then enable crew@helms-ai via /plugins
 ```
 
 ### Google Antigravity

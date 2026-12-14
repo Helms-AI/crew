@@ -24,7 +24,7 @@ Or via the CLI:
 
 ```bash
 claude plugin marketplace add Helms-AI/marketplace
-claude plugin install crew@ryanhelms
+claude plugin install crew@helms-ai
 ```
 
 Restart Claude Code after installation so the `crew` stdio MCP server (`.mcp.json`) and `UserPromptSubmit` hook (`hooks/hooks.json`) register cleanly.
@@ -35,7 +35,7 @@ Restart Claude Code after installation so the `crew` stdio MCP server (`.mcp.jso
 codex plugin marketplace add https://github.com/Helms-AI/marketplace
 ```
 
-Then enable `crew@ryanhelms` in `/plugins`. Codex uses Crew's inline root-resolving `.mcp.json` launcher and native `skills/` directory with zero local hook trust prompts.
+Then enable `crew@helms-ai` in `/plugins`. Codex uses Crew's inline root-resolving `.mcp.json` launcher and native `skills/` directory with zero local hook trust prompts.
 
 ## Google Antigravity
 

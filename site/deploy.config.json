@@ -3,7 +3,7 @@
   "pluginName": "crew",
   "repository": "https://github.com/Helms-AI/crew",
   "marketplace": "Helms-AI/marketplace",
-  "marketplaceAlias": "ryanhelms",
+  "marketplaceAlias": "helms-ai",
   "sitePath": "site",
   "pluginPath": ".",
   "cloudflare": {

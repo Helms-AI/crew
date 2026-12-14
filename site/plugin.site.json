@@ -1,11 +1,11 @@
 {
   "name": "crew",
   "displayName": "Crew",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "headline": "Give your agents a role to play",
   "summary": "Describe the work you need help with. Crew uses the project context to choose role-specific skills for Claude Code, Codex and Antigravity.",
   "marketplace": "Helms-AI/marketplace",
-  "marketplaceAlias": "ryanhelms",
+  "marketplaceAlias": "helms-ai",
   "repository": "https://github.com/Helms-AI/crew",
   "license": "MIT",
   "customDomain": "crew.helms.ai",
@@ -22,7 +22,7 @@
       "label": "OpenAI Codex",
       "harnessPrompt": "Add the Helms-AI/marketplace repository from GitHub to Codex.",
       "command": "codex plugin marketplace add https://github.com/Helms-AI/marketplace",
-      "note": "Enable crew@ryanhelms in the plugins menu."
+      "note": "Enable crew@helms-ai in the plugins menu."
     },
     {
       "id": "antigravity",
@@ -97,6 +97,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.2.6",
+      "date": "2026-12-14",
+      "summary": "Install commands use the helms-ai marketplace name."
+    },
     {
       "version": "0.2.5",
       "date": "2026-12-13",
