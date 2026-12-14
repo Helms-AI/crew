@@ -318,7 +318,7 @@ describe('Crew OperationSpec v1, Unified Registry & 5-Layer Testing Gate', () =>
       () =>
         validateOperationSpec({
           specVersion: '1.0.0',
-          service: { name: 'crew', toolPrefix: 'crew_', version: '0.2.5' },
+          service: { name: 'crew', toolPrefix: 'crew_', version: '0.2.6' },
           operations: [
             validOp,
             validOp,
@@ -445,7 +445,7 @@ describe('Crew OperationSpec v1, Unified Registry & 5-Layer Testing Gate', () =>
         });
         assert.equal(init.error, undefined);
         assert.equal((init.result?.['serverInfo'] as { name: string }).name, 'crew');
-        assert.equal((init.result?.['serverInfo'] as { version: string }).version, '0.2.5');
+        assert.equal((init.result?.['serverInfo'] as { version: string }).version, '0.2.6');
         assert.ok(init.result?.['capabilities']);
 
         client.notify('notifications/initialized');
